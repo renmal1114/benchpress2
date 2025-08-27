@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ベンチプレス評価アプリ</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', 'Yu Gothic', sans-serif; 
+      max-width: 700px; 
+      margin: 30px auto; 
+      background-color: #f2f4f8;
+      color: #333;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center; 
+      color: #2c3e50;
+    }
+    label { 
+      font-weight: bold; 
+      display: block; 
+      margin-top: 20px; 
+      font-size: 16px;
+    }
+    input, select { 
+      width: 100%; 
+      padding: 10px; 
+      margin-top: 5px; 
+      font-size: 16px; 
+      border-radius: 8px; 
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    .result { 
+      margin-top: 25px; 
+      padding: 15px; 
+      border-radius: 10px; 
+      border: 1px solid #ccc; 
+      background: #fff; 
+      white-space: pre-wrap; 
+      font-size: 15px;
+      line-height: 1.5;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>ベンチプレス 男の体重別評価</h1>
+
+  <label for="weight">体重を選択してください（kg）:</label>
+  <select id="weight"></select>
+
+  <label for="bench">ベンチプレスの重量を入力してください（kg）:</label>
+  <input type="number" id="bench" step="0.1" min="0" value="60">
+
+  <div id="result" class="result"></div>
+
+  <script>
+    const weightSelect = document.getElementById('weight');
+    // 50kgから100kgまで5kg刻みで選択肢を追加
+    for (let w = 50; w <= 100; w += 5) {
+      const option = document.createElement('option');
+      option.value = w;
+      option.textContent = `${w} kg`;
+      weightSelect.appendChild(option);
+    }
+
+    // 初期値を設定（例: 70kg）
+    weightSelect.value = 70;
+
+    function evaluate() {
+      const weight = parseFloat(document.getElementById('weight').value);
+      const bench = parseFloat(document.getElementById('bench').value);
+      let rating = "";
+
+      if (isNaN(bench) || bench <= 0) {
+        rating = "ベンチプレスの重量を正しく入力してください";
+      } else if (bench < weight * 0.5) {
+        rating = "初心者";
+      } else if (bench >= weight && bench < weight * 1.5) {
+        rating = "中級者";
+      } else if (bench >= weight * 1.5 && bench < weight * 2) {
+        rating = "上級者";
+      } else if (bench >= weight * 2) {
+        rating = "エリート";
+      } else {
+        rating = "初心者";
+      }
+
+      document.getElementById('result').textContent = `評価: ${rating}`;
+    }
+
+    // ページ読み込み時に自動評価
+    window.addEventListener('DOMContentLoaded', () => {
+      evaluate();
+      // 体重やベンチ重量を変えたら即反映
+      document.getElementById('weight').addEventListener('change', evaluate);
+      document.getElementById('bench').addEventListener('input', evaluate);
+    });
+  </script>
+</body>
+</html>
